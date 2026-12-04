@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tragamonedas Shenlong · BetBallZ</title>
+  <meta name="theme-color" content="#070d2a">
+  <link rel="icon" href="Imagenes/Logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="ki-fondo" aria-hidden="true"></div>
+
+  <nav class="navbar navbar-dbz fixed-top" x-data>
+    <div class="container-fluid gap-2">
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <a class="marca" href="index.html" aria-label="BetBallZ, ir al inicio"><img src="Imagenes/Logo.jpg" alt=""><span>BetBallZ</span></a>
+
+      <!-- El buscador manda a Planeta.html?q=... y allí Alpine filtra -->
+      <form class="d-flex flex-grow-1 flex-md-grow-0 mx-md-auto" role="search" data-bs-theme="light" action="Planeta.html" method="get">
+        <input class="form-control me-2" type="search" name="q" placeholder="Buscar juegos" aria-label="Buscar juegos">
+        <button class="btn btn-buscar" type="submit">Buscar</button>
+      </form>
+
+      <!-- Visitante -->
+      <div x-show="!$store.sesion.activa" x-cloak>
+        <div class="d-none d-sm-flex">
+          <a class="btn btn-contorno btn-sm me-2" href="Iniciar.html">Iniciar sesión</a>
+          <a class="btn btn-bz btn-sm" href="Registrar.html">Registrarse</a>
+        </div>
+      </div>
+      <!-- Usuario con sesión -->
+      <div x-show="$store.sesion.activa" x-cloak>
+        <div class="d-none d-sm-flex align-items-center gap-2">
+          <a class="chip-saldo" href="boveda.html" title="Ir a la Bóveda de Zeni">
+            <span class="chip-saldo-icono">⚡</span>
+            <span x-text="$store.sesion.saldoTexto"></span> Zeni
+          </a>
+          <span class="chip-usuario" id="saludo">
+            <span class="chip-avatar" x-text="$store.sesion.nombre.charAt(0).toUpperCase()"></span>
+            <span x-text="$store.sesion.nombre"></span>
+          </span>
+          <button class="btn btn-contorno btn-sm" type="button" @click="$store.sesion.cerrar()">Salir</button>
+        </div>
+      </div>
+
+      <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offcanvasNavbarLabel">BetBallZ</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav flex-grow-1 pe-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Lobby (Inicio)</a></li>
+            <li class="nav-item"><a class="nav-link" href="Planeta.html">Planetas de Juegos</a></li>
+            <li class="nav-item"><a class="nav-link" href="blackjack.html">Blackjack</a></li>
+            <li class="nav-item"><a class="nav-link active" href="tragamonedas.html" aria-current="page">Tragamonedas Shenlong</a></li>
+            <li class="nav-item"><a class="nav-link" href="boveda.html">Bóveda de Zeni (Recargas)</a></li>
+            <hr>
+            <li class="nav-item" x-show="!$store.sesion.activa" x-cloak>
+              <a class="btn btn-contorno w-100 mt-2" href="Iniciar.html">Iniciar sesión</a>
+              <a class="btn btn-bz w-100 mt-2" href="Registrar.html">Registrarse</a>
+            </li>
+            <li class="nav-item" x-show="$store.sesion.activa" x-cloak>
+              <p class="text-center mb-1">Hola, <strong x-text="$store.sesion.nombre"></strong></p>
+              <a class="chip-saldo w-100 justify-content-center" href="boveda.html">
+                <span class="chip-saldo-icono">⚡</span>
+                <span x-text="$store.sesion.saldoTexto"></span> Zeni
+              </a>
+              <button class="btn btn-outline-danger w-100 mt-2" type="button" @click="$store.sesion.cerrar()">Cerrar sesión</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container mt-5 pt-4" x-data="tragamonedas()">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="barra-juego">
+          <h1 class="titulo-seccion mb-0">Tragamonedas Shenlong</h1>
+          <span class="chip-fichas" aria-live="polite">Fichas de práctica: <span x-text="fichas.toLocaleString('es-CL')"></span></span>
+        </div>
+
+        <p class="aviso-modo" role="note"><strong>Modo práctica.</strong> Estas fichas son solo para jugar: lo que ganes o pierdas aquí no cambia tus Zeni de la Bóveda.</p>
+
+        <div class="mesa" :class="activo ? '' : resultado">
+          <div class="rodillos" role="img" aria-label="Rodillos de la máquina">
+            <template x-for="(s, i) in rodillos" :key="i">
+              <div class="rodillo" :class="{ girando: girando[i], ganador: ganadores[i] }">
+                <div class="simbolo" :class="{ dragon: s.id === 'dragon' }">
+                  <span x-show="s.id === 'dragon'" x-text="s.icono"></span>
+                  <span x-show="s.id !== 'dragon'" x-text="estrellas(s)"></span>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="mensaje-mesa" :class="resultado" role="status" aria-live="polite" x-text="mensaje"></div>
+
+          <div class="fichas-apuesta" role="group" aria-label="Elige tu apuesta">
+            <template x-for="v in valoresApuesta" :key="v">
+              <button type="button" class="ficha-btn" :class="{ activa: apuesta === v }" :disabled="activo || v > fichas" @click="elegirApuesta(v)" :aria-pressed="(apuesta === v).toString()" x-text="v"></button>
+            </template>
+          </div>
+
+          <div class="acciones-juego">
+            <button type="button" class="btn btn-bz btn-lg px-5" x-show="!sinFichas" :disabled="activo" @click="girar()" x-text="activo ? 'Girando…' : 'Girar'"></button>
+            <button type="button" class="btn btn-bz btn-lg px-5" x-show="sinFichas" @click="reiniciar()">Reiniciar fichas</button>
+          </div>
+        </div>
+
+        <div class="panel-bz p-3 mt-3">
+          <h2 class="h5">Premios</h2>
+          <ul class="premios">
+            <li>Tres Shenlong: <b>25 veces</b> tu apuesta</li>
+            <li>Tres esferas iguales: <b>10 veces</b></li>
+            <li>Dos símbolos iguales: <b>2 veces</b></li>
+            <li>Sin coincidencias: sin premio</li>
+          </ul>
+          <p class="reglas mt-2 mb-0">Juegas con <strong>fichas de práctica</strong> guardadas en este navegador. No usan tu saldo de Zeni ni dinero real. <button type="button" class="btn btn-link btn-sm p-0 align-baseline" @click="reiniciar()" :disabled="activo">Restaurar fichas</button></p>
+        </div>
+
+        <footer class="text-center mt-5">
+          BetBallZ es un proyecto académico. Los Zeni son créditos virtuales y no se usa dinero real.
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="js/app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+</body>
+</html>
