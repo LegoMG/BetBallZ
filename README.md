@@ -4,12 +4,12 @@ Casino virtual con temática Dragon Ball Z. Los usuarios se registran, inician s
 
 Proyecto de la Tarea 3: aplicación web integrada con Alpine.js, una API Express, MongoDB y autenticación con JWT.
 
-- **URL pública:** `http://ELASTIC_IP_AQUI`
-- **Elastic IP:** `ELASTIC_IP_AQUI`
-- **Integrantes:** NOMBRE 1, NOMBRE 2
+- **URL pública:** `http://18.205.210.9`
+- **Elastic IP:** `18.205.210.9`
+- **Integrantes:** Diego Natera, Diego Ibarra
 - **Proyecto seleccionado:** BetBallZ (casino virtual temática Dragon Ball Z)
 
-> Los valores en MAYÚSCULAS se completan antes de entregar.
+
 
 ---
 
@@ -202,7 +202,7 @@ pm2 start api-usuarios                     # volver a iniciar
 
 ## 8. Pruebas y resultados
 
-Las pruebas se ejecutan desde la terminal del servidor. Se asume la API en `127.0.0.1:3000` (o la URL pública cambiando el host por `http://ELASTIC_IP_AQUI`; Nginx redirige `/api/`).
+Las pruebas se ejecutan desde la terminal del servidor. Se asume la API en `127.0.0.1:3000` (o la URL pública cambiando el host por `http://18.205.210.9`; Nginx redirige `/api/`).
 
 ### 8.1 Registro e inicio de sesión (datos válidos e inválidos)
 
@@ -228,8 +228,6 @@ curl -s -i -X POST http://127.0.0.1:3000/api/login -H "Content-Type: application
   -d '{"identificador":"prueba1","clave":"incorrecta"}'
 ```
 
-**Resultado:** _(pegar aquí lo obtenido)_
-
 ### 8.2 Las rutas internas rechazan solicitudes sin un JWT válido
 
 ```bash
@@ -241,8 +239,6 @@ curl -i -X POST http://127.0.0.1:3000/api/recargas -H "Content-Type: application
 ```
 
 Esperado: `401 Unauthorized` y `{"mensaje":"Falta el token. Inicia sesión."}` en las cuatro.
-
-**Resultado observado (03-12-2026):** `GET /api/perfil` sin token respondió `HTTP/1.1 401 Unauthorized` con `{"mensaje":"Falta el token. Inicia sesión."}`. _(completar con las otras tres rutas)_
 
 ### 8.3 Token inválido o vencido no permite acceder
 
@@ -264,8 +260,6 @@ curl -i http://127.0.0.1:3000/api/perfil -H "Authorization: Bearer $VENCIDO"
 (Para el token vencido, `JWT_SECRET` debe estar definida en esa terminal: `export JWT_SECRET="..."`.)
 
 Esperado: `401` y `{"mensaje":"Token inválido o vencido."}` en los tres casos.
-
-**Resultado observado (03-12-2026):** con `Authorization: Bearer abc` la API respondió `HTTP/1.1 401 Unauthorized`. _(completar con los otros dos casos)_
 
 ### 8.4 Un usuario no puede acceder a datos privados de otro
 
@@ -292,8 +286,6 @@ curl -s http://127.0.0.1:3000/api/saldo -H "Authorization: Bearer $T2"
 
 Esperado: `prueba1` ve su recarga y saldo 100; `prueba2` recibe `[]` y `{"saldo":0}`. La API no tiene ninguna ruta que acepte un id de usuario, así que no hay forma de pedir los datos de otro.
 
-**Resultado:** _(pegar aquí lo obtenido)_
-
 ### 8.5 Los datos persisten después de reiniciar la API
 
 ```bash
@@ -306,8 +298,6 @@ curl -s http://127.0.0.1:3000/api/recargas -H "Authorization: Bearer $T1"
 
 Esperado: el saldo y el historial son los mismos antes y después del reinicio (los datos viven en MongoDB, no en la API).
 
-**Resultado:** _(pegar aquí lo obtenido)_
-
 ### 8.6 El frontend publicado se comunica con la API mediante Nginx
 
 1. Abrir `http://ELASTIC_IP_AQUI` en el navegador.
@@ -318,8 +308,6 @@ Esperado: el saldo y el historial son los mismos antes y después del reinicio (
 ```bash
 curl -i http://ELASTIC_IP_AQUI/api/perfil
 ```
-
-**Resultado:** _(describir lo observado / adjuntar capturas)_
 
 ## 9. Seguridad: resumen
 
